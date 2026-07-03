@@ -648,28 +648,7 @@ function initTimelineLoop() {
     items.forEach(item => item.classList.add('visible'));
   }
 
-  // 2. 3D Card Tilt Interaction
-  items.forEach(item => {
-    const card = item.querySelector('.timeline-content');
-    if (!card) return;
 
-    item.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-      const tiltX = -(y * 12).toFixed(2); // Tilt up to 12 degrees
-      const tiltY = (x * 12).toFixed(2);
-
-      card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.03)`;
-      card.style.boxShadow = '0 15px 35px rgba(220, 38, 38, 0.08), 0 3px 10px rgba(220, 38, 38, 0.04)';
-    });
-
-    item.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.boxShadow = '';
-    });
-  });
 
   // Bind hover states to pause / resume the automated loop
   items.forEach(item => {
