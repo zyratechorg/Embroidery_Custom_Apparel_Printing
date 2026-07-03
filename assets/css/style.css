@@ -224,6 +224,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
 }
 
 .logo-icon {
@@ -391,6 +392,8 @@ body.dark-mode .dropdown-item.active {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .ctrl-btn {
